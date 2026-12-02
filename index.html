@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ibrahim Shaikh Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal portfolio for an AI & Data Science student; confident, sporty, tidy
+   IDEA a coach's tactics board: every project is a player in a 3-3-3, lines = kinds of work
+   PICTURE top-down pitch with mown stripes, nine numbered shirts you can tap to jump to the project
+   COLOUR pitch green field, white lines and shirts, bib orange accent; white page / deep night green
+   TYPE Barlow Condensed (scoreboard and shirt lettering) + Inter
+   LAYOUT name and intro across the top, pitch full width beneath; squad cards in lines below; phone: pitch turns portrait */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1410);--ink:light-dark(#0f1a14,#e6efe8);--mute:light-dark(#4d5c53,#a3b3a8);--line:light-dark(#dfe7e1,#22332a);--card:light-dark(#f4f8f5,#111d17);--green:light-dark(#17663a,#6fd39a);--pitch:#1b6a3a;--pitch2:#207741;--bib:#ff7a1a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--green)}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:12px max(5vw,16px)}
+nav b{font:700 22px/1 "Barlow Condensed",sans-serif;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:6px 0}
+nav a:hover,nav a:focus-visible{color:var(--green)}
+.hero{padding-bottom:20px}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.top h1{font-size:clamp(46px,7vw,84px);font-weight:800}
+.role{font-size:18px;color:var(--mute);margin:10px 0 0}
+.intro p{margin:0 0 14px;max-width:62ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--green);color:var(--green)}
+.btn.solid{background:var(--green);color:var(--bg)}
+.btn:focus-visible,.shirt:focus-visible{outline:3px solid var(--bib);outline-offset:3px}
+.pitchband{padding:0 max(5vw,16px) clamp(28px,4vw,56px)}
+.board{position:relative;height:clamp(380px,44vw,470px);border-radius:14px;overflow:hidden;background:var(--pitch)}
+.board svg{position:absolute;inset:0;width:100%;height:100%}
+.shirt{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:0;padding:0;cursor:pointer;color:#fff;font:inherit}
+.shirt i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;color:#14532e;font:800 22px/1 "Barlow Condensed",sans-serif;font-style:normal;box-shadow:0 3px 0 rgba(0,0,0,.25);transition:transform .2s,box-shadow .2s}
+.shirt.att i{background:var(--bib);color:#fff}
+.shirt span{font-size:13px;font-weight:600;white-space:nowrap;background:rgba(6,30,16,.72);padding:2px 8px;border-radius:6px}
+.shirt:hover i{transform:scale(1.1);box-shadow:0 0 0 4px rgba(255,255,255,.45)}
+@media(prefers-reduced-motion:reduce){.shirt i{transition:none}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;font-size:14px;color:var(--mute)}
+.legend em{font-style:normal;display:inline-flex;align-items:center;gap:8px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block;border:2px solid var(--green)}
+.dot.o{background:var(--bib);border-color:var(--bib)}
+.dot.w{background:#fff}
+h2{font-size:clamp(34px,4vw,48px);font-weight:700;margin-bottom:8px}
+.lede{color:var(--mute);margin:0 0 28px;max-width:66ch}
+.line{margin-top:36px}
+.line h3{font-size:24px;font-weight:700;color:var(--green);border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:80px;transition:box-shadow .3s}
+.card.flash{box-shadow:0 0 0 3px var(--bib)}
+.card.feat{grid-column:span 3;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px 32px}
+.head{display:flex;gap:12px;align-items:flex-start}
+.no{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--green);color:var(--bg);font:800 20px/1 "Barlow Condensed",sans-serif}
+.card h4{margin:0;font:700 24px/1.1 "Barlow Condensed",sans-serif}
+.when{font-size:14px;color:var(--mute);margin:2px 0 0}
+.tag{margin:0;font-weight:500}
+.card ul{margin:0;padding-left:18px;font-size:15px}
+.card li{margin-bottom:6px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:10px}
+.fig b{display:block;font:800 clamp(30px,3.4vw,40px)/1 "Barlow Condensed",sans-serif;color:var(--green);white-space:nowrap}
+.fig small{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.chips span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;font-weight:600}
+.private{font-size:14px;color:var(--mute)}
+.side{display:flex;flex-direction:column;gap:14px}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{white-space:nowrap;font-weight:600}
+.res{font-weight:600;color:var(--green)}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.skills div{border-top:3px solid var(--green);padding-top:12px}
+.skills h4{margin:0 0 8px;font:700 20px/1.1 "Barlow Condensed",sans-serif}
+.skills p{margin:0;font-size:15px;color:var(--mute)}
+footer{background:var(--pitch);color:#fff}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end}
+footer h2{color:#fff}
+footer p{margin:0 0 6px}
+footer a{color:#fff;font-weight:600}
+.small{font-size:13px;opacity:.85;margin-top:18px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card.feat{grid-column:span 2;grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.top,footer .wrap{grid-template-columns:minmax(0,1fr)}.grid,.skills{grid-template-columns:minmax(0,1fr)}.card.feat{grid-column:auto}.board{height:560px}nav .wrap{gap:6px 16px}nav b{width:100%}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right;white-space:normal}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Ibrahim Shaikh</b><a href="#work">Work</a><a href="#hackathons">Hackathons</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band hero"><div class="wrap top">
+  <div>
+    <h1>Ibrahim Shaikh</h1>
+    <p class="role">3rd-year B.Tech, AI &amp; Data Science · Keystone School of Engineering, Pune</p>
+  </div>
+  <div class="intro">
+    <p>I build agentic AI tools, honest ML analyses and the full-stack apps around them. Six hackathons in 2026, one solo build shipped live in about 48 hours, and a top-10 finish at Campusathon.</p>
+    <div class="btns"><a class="btn solid" href="#work">See the squad</a><a class="btn" href="https://github.com/realibrahim01">GitHub</a></div>
+  </div>
+</div></header>
+
+<section class="pitchband" aria-label="Projects laid out as a team formation"><div class="wrap">
+  <div class="board" id="board"><svg id="pitch" aria-hidden="true"></svg></div>
+  <div class="legend"><em><span class="dot o"></span>Attack: agentic AI</em><em><span class="dot w"></span>Midfield: ML and data</em><em><span class="dot w"></span>Defence: full-stack foundations</em><em>Tap a shirt to jump to the project.</em></div>
+</div></section>
+
+<section class="band" id="work"><div class="wrap">
+  <h2>The squad</h2>
+  <p class="lede">Nine builds, grouped the way they line up on the board. Featured projects first in each line.</p>
+  <div id="lines"></div>
+</div></section>
+
+<section class="band alt" id="hackathons"><div class="wrap">
+  <h2>Hackathon record, 2026</h2>
+  <p class="lede">Solo and with Team 0 Latency (Ibrahim, Farhan, Hishan, Aryan) and other college teams.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>When</th><th>Event</th><th>Team</th><th>What I built or did</th><th>Result</th></tr></thead><tbody id="hk"></tbody></table></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <h2>Kit bag</h2>
+  <p class="lede">Tools I have shipped with, not just read about.</p>
+  <div class="skills" id="sk"></div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <div><h2>Looking for a 2027 summer internship</h2><p>AI/ML, data science or backend roles. Pune, hybrid or remote.</p></div>
+  <div><p>Email: <a href="mailto:ibrahimshaikh86007@gmail.com">ibrahimshaikh86007@gmail.com</a></p><p>LinkedIn: <a href="https://www.linkedin.com/in/ibrahimshaikh67">linkedin.com/in/ibrahimshaikh67</a></p><p>GitHub: <a href="https://github.com/realibrahim01">github.com/realibrahim01</a></p><p>Based in Pune, India</p><p class="small">Next up: an agentic football analysis tool.</p></div>
+</div></footer>
+
+<script>
+{
+const R='https://github.com/realibrahim01/';
+const P=[
+{id:'scout',n:9,line:'att',x:80,y:34,short:'Opp. Scout',name:'Opportunity Scout',feat:1,
+ when:'Solo · Anakin Forge Hackathon · Sep 2026',
+ tag:'An agent that finds hackathons and internships on its own, judges how well each one fits me, and drafts the application.',
+ pts:['Discovers listings with Anakin’s map() instead of a hard-coded list, including the two-hop route Unstop needs for internships.','Extracts fields and scores fit in one LLM call per listing, which halves latency and the number of places a run can break.','Salvages malformed JSON from the model, caches scrapes and model calls so repeat runs cost nothing, and shows the weighted scoring rubric in the UI.'],
+ figs:[['~48 h','solo build'],['5','weighted fit factors'],['Live','on Streamlit Cloud']],
+ stack:['Python','Anakin SDK','Nemotron 3 via NVIDIA NIM','Streamlit','Pydantic','pandas'],links:[['Code',R+'opportunity-scout']]},
+{id:'anant',n:11,line:'att',x:80,y:12,short:'Anant',name:'Anant: AI operating layer',
+ when:'Project · Jul 2026',
+ tag:'Architecture and desktop MVP for an assistant that turns intent into verified actions on a Windows PC.',
+ pts:['Wrote the architecture: Understand, Plan, Act, Verify, Remember, with a verification engine that must sign off before any task closes.','Designed per-subtask model routing by cost and a rule engine that runs routine automations with no model call.','Built the Flutter desktop shell (chat, task timeline, workspace, memory, settings) and a NestJS backend skeleton.'],
+ stack:['Flutter','Dart','NestJS','TypeScript','Prisma','Redis'],links:[['Code',R+'Anant--Ai-orchestrater']]},
+{id:'viora',n:7,line:'att',x:80,y:56,short:'VIORA',name:'VIORA',
+ when:'Team · iQOO Hackathon 2026, Pune',
+ tag:'A native Android app that turns a recorded video into a captioned highlight reel, entirely on the phone.',
+ pts:['Flow from import to analysis, highlights, edit and finished reel, built in Kotlin and Jetpack Compose.','Ships a deterministic offline engine for transcription and highlight scoring, with a real Whisper + LLM engine selectable in Settings.','Hilt, Room, DataStore, CameraX, Media3 and WorkManager under the hood.'],
+ stack:['Kotlin','Jetpack Compose','Whisper','Media3','WorkManager'],priv:'Repo private'},
+{id:'churn',n:8,line:'mid',x:50,y:34,short:'Churn',name:'Online Retail II churn analysis',feat:1,
+ when:'Solo · Sep 2026',
+ tag:'Which online-retail customers will not order again in six months, and how much does recency really matter?',
+ pts:['Profiled and cleaned 1,067,371 transaction lines from the UCI Online Retail II dataset, arguing every cleaning decision.','Built the churn label myself: a 2011-06-09 cutoff and a 183-day outcome window give 4,941 customers, 47.9% of whom churn.','Compared logistic regression and a random forest, then showed by ablation and refitting that dropping recency costs only 0.03 to 0.04 AUC, far less than permutation importance suggests.'],
+ figs:[['0.804','ROC-AUC, logistic'],['4,941','customers labelled'],['1.07M','rows cleaned']],
+ stack:['Python','pandas','scikit-learn','Jupyter','Matplotlib'],links:[['Code and report',R+'online-retail-ii-churn']]},
+{id:'campus',n:10,line:'mid',x:50,y:54,short:'CampusPulse',name:'CampusPulse',feat:1,
+ when:'Team · Campusathon 2026 (PS5) · 8 to 11 Sep 2026',
+ tag:'Campus problem intelligence: students report issues, and the system groups, scores, explains and routes them.',
+ pts:['Clusters near-duplicate reports into cases using embeddings and a FAISS index.','Scores each case with a transparent weighted function and explains the score from its own inputs.','Routes cases to departments and tracks resolution back to every reporter, across a student app and a department console.'],
+ figs:[['Top 10','in the final round'],['5','layers, one stack'],['4 days','build window']],
+ stack:['React Native (Expo)','React','Java 17 + Spring Boot','Python + FastAPI','FAISS','PostgreSQL'],links:[['Code',R+'Campuspulse']]},
+{id:'mplads',n:6,line:'mid',x:50,y:14,short:'MPLADS',name:'MPLADS risk scoring and explainability',
+ when:'Team 0 Latency · Smart India Hackathon 2026',
+ tag:'My module in an AI platform that flags anomalies in MPLADS fund works.',
+ pts:['Own module M3 of six: it takes anomaly-detection output plus work records and emits scored risk cases.','The platform never declares fraud. Each case carries a risk level, evidence, a plain-English explanation and a recommended investigation.','Worked to typed contracts between modules, on my own branch, with a progress log every session.'],
+ stack:['Risk scoring','Explainable AI','Module contracts'],priv:'Team repo private'},
+{id:'health',n:3,line:'def',x:22,y:14,short:'HealthStack',name:'HealthStack',
+ when:'Personal project · Aug 2026',
+ tag:'A calorie and macro tracker built around Indian food, in React Native.',
+ pts:['Food database of Indian staples and common fast-food items, with macros per unit.','Daily calorie goal plus a weekly view: average intake, total deficit and days on track.','Everything stays on the phone with AsyncStorage.'],
+ stack:['React Native','Expo','TypeScript'],links:[['Code',R+'HealthStack']]},
+{id:'vsms',n:4,line:'def',x:22,y:34,short:'VSMS',name:'Vehicle Service Management System',
+ when:'Academic project · 2026',
+ tag:'Bookings, service history and invoices for a vehicle service centre, with a DBMS-first design.',
+ pts:['Spring Boot 3.3 REST API plus a Thymeleaf web UI behind Spring Security login.','Booking lifecycle, reminders, next-service date prediction and PDF invoices.','MySQL schema with views, stored procedures, triggers and normalisation notes; Postman collection included.'],
+ stack:['Java 17','Spring Boot','JPA','MySQL','Thymeleaf','OpenPDF'],links:[['Code',R+'VSMS']]},
+{id:'data',n:2,line:'def',x:22,y:54,short:'Data track',name:'Data cleaning, EDA and ML tasks',
+ when:'Thiranex internship tasks · Aug 2026',
+ tag:'Three end-to-end notebooks on the Titanic and Netflix datasets.',
+ pts:['Cleaned the Titanic data and engineered features such as family size and deck.','Explored the Netflix catalogue: release trends, ratings, genres and countries.','Compared logistic regression, a decision tree and a random forest; logistic regression won at 0.849 ROC-AUC.'],
+ stack:['pandas','scikit-learn','Seaborn','Jupyter'],links:[['Cleaning',R+'thiranex-data-cleaning'],['EDA',R+'thiranex-eda-project'],['Modelling',R+'thiranex-ml-predictive-modeling']]}
+];
+const LINES=[['att','Attack: agentic AI'],['mid','Midfield: ML and data'],['def','Defence: full-stack foundations']];
+const H=[
+['Sep 2026','Anakin Forge Hackathon','Solo','Opportunity Scout, an agent built on Anakin’s scraping API','Shipped and deployed live'],
+['Sep 2026','Campusathon 2026 (Unstop)','Team','CampusPulse for PS5, Campus Problem Intelligence','Top 10, final round'],
+['2026','Smart India Hackathon 2026','0 Latency','Nexora pitch (on-premise agentic workbench); risk-scoring module for the MPLADS platform','Team entry'],
+['2026','GBT BuildStorm 2026','0 Latency','Quorum, an agentic group-booking concept for live events','Team entry'],
+['2026','iQOO Hackathon 2026, Pune','Team','ClipCast / VIORA, on-device highlight reels','Team entry'],
+['2026','Adobe University Hackathon','Solo','MCQ and coding assessment','Cleared Round 1']
+];
+const S=[
+['Languages','Python, TypeScript, JavaScript, Java, Kotlin, SQL, Dart'],
+['ML and data','pandas, NumPy, scikit-learn, Matplotlib, Seaborn, Jupyter, FAISS, embeddings'],
+['LLMs and agents','OpenAI-compatible APIs, Nemotron 3 on NVIDIA NIM, Whisper, structured output, agent loops, Claude Code'],
+['Apps','React Native with Expo, React, Jetpack Compose, Flutter, Streamlit'],
+['Backend and data stores','Spring Boot, FastAPI, NestJS, PostgreSQL, MySQL, Prisma, Redis'],
+['Ways of working','Git branches and PRs, module contracts, progress logs, Postman, demo scripts']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=p=>`<article class="card${p.feat?' feat':''}" id="p-${p.id}"><div class="side"><div class="head"><span class="no">${p.n}</span><div><h4>${esc(p.name)}</h4><p class="when">${esc(p.when)}</p></div></div><p class="tag">${esc(p.tag)}</p><ul>${p.pts.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div><div class="side">${p.figs?`<div class="figs">${p.figs.map(f=>`<div class="fig"><b>${esc(f[0])}</b><small>${esc(f[1])}</small></div>`).join('')}</div>`:''}<div class="chips">${p.stack.map(s=>`<span>${esc(s)}</span>`).join('')}</div>${p.links?`<div class="links">${p.links.map(l=>`<a href="${esc(l[1])}">${esc(l[0])} ↗</a>`).join('')}</div>`:`<span class="private">${esc(p.priv)}</span>`}</div></article>`;
+document.getElementById('lines').innerHTML=LINES.map(([k,t])=>{const ps=P.filter(p=>p.line===k).sort((a,b)=>(b.feat||0)-(a.feat||0));return `<div class="line"><h3>${t}</h3><div class="grid">${ps.map(card).join('')}</div></div>`}).join('');
+document.getElementById('hk').innerHTML=H.map(r=>`<tr><td data-l="When">${esc(r[0])}</td><td data-l="Event">${esc(r[1])}</td><td data-l="Team">${esc(r[2])}</td><td data-l="Built">${esc(r[3])}</td><td data-l="Result" class="res">${esc(r[4])}</td></tr>`).join('');
+document.getElementById('sk').innerHTML=S.map(s=>`<div><h4>${s[0]}</h4><p>${s[1]}</p></div>`).join('');
+const board=document.getElementById('board'),svg=document.getElementById('pitch');
+const shirts=P.map(p=>{const b=document.createElement('button');b.className='shirt'+(p.line==='att'?' att':'');b.id='s-'+p.id;b.type='button';b.setAttribute('aria-label',`Number ${p.n}, ${p.name}`);b.innerHTML=`<i>${p.n}</i><span>${esc(p.short)}</span>`;b.addEventListener('click',()=>{const c=document.getElementById('p-'+p.id);c.scrollIntoView({block:'start'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1600)});board.appendChild(b);return [p,b]});
+const draw=()=>{
+ const W=board.clientWidth,Hh=board.clientHeight,m=18,land=W>=Hh*1.05;
+ const iw=W-2*m,ih=Hh-2*m;
+ const pt=(x,y)=>land?[m+x/105*iw,m+y/68*ih]:[m+y/68*iw,Hh-m-x/105*ih];
+ const sx=land?iw/105:iw/68,sy=land?ih/68:ih/105;
+ const rect=(x1,y1,x2,y2)=>{const a=pt(x1,y1),b=pt(x2,y2);return `<rect x="${Math.min(a[0],b[0])}" y="${Math.min(a[1],b[1])}" width="${Math.abs(b[0]-a[0])}" height="${Math.abs(b[1]-a[1])}"/>`};
+ let st='';for(let i=0;i<10;i++){if(i%2)continue;const a=pt(i*10.5,0),b=pt((i+1)*10.5,68);st+=`<rect x="${Math.min(a[0],b[0])}" y="${Math.min(a[1],b[1])}" width="${Math.abs(b[0]-a[0])}" height="${Math.abs(b[1]-a[1])}" fill="#207741"/>`}
+ const c=pt(52.5,34),r=9.15,ps1=pt(11,34),ps2=pt(94,34);
+ const half1=pt(52.5,0),half2=pt(52.5,68);
+ svg.innerHTML=`${st}<g fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2">${rect(0,0,105,68)}<line x1="${half1[0]}" y1="${half1[1]}" x2="${half2[0]}" y2="${half2[1]}"/><ellipse cx="${c[0]}" cy="${c[1]}" rx="${r*sx}" ry="${r*sy}"/>${rect(0,13.85,16.5,54.15)}${rect(105,13.85,88.5,54.15)}${rect(0,24.85,5.5,43.15)}${rect(105,24.85,99.5,43.15)}</g><g fill="rgba(255,255,255,.85)"><circle cx="${c[0]}" cy="${c[1]}" r="3"/><circle cx="${ps1[0]}" cy="${ps1[1]}" r="3"/><circle cx="${ps2[0]}" cy="${ps2[1]}" r="3"/></g>`;
+ for(const [p,b] of shirts){const q=pt(p.x,p.y);b.style.left=q[0]+'px';b.style.top=q[1]+'px'}
+};
+const ro=new ResizeObserver(draw);ro.observe(board);
+}
+</script>
+</body>
+</html>
